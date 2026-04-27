@@ -1,0 +1,14 @@
+src/
+test/
+scripts/
+spec/
+docs/
+.github/
+.claude/
+node_modules/
+coverage/
+.eslintrc*
+.prettierrc*
+tsconfig.json
+vitest.config.*
+*.log

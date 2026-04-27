@@ -1,0 +1,61 @@
+{
+  "name": "trello-rest-cli",
+  "version": "0.1.0",
+  "description": "Cross-platform Node.js CLI and SDK for the Trello REST API.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "trello": "./dist/cli/bin.js"
+  },
+  "main": "./dist/sdk/index.js",
+  "types": "./dist/sdk/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/sdk/index.js",
+      "types": "./dist/sdk/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist",
+    "generate": "tsx scripts/generate-sdk.ts",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "vitest run --dir test/unit",
+    "test:watch": "vitest --dir test/unit",
+    "test:e2e": "vitest run --dir test/e2e",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "dependencies": {
+    "cli-table3": "^0.6.5",
+    "commander": "^12.1.0",
+    "picocolors": "^1.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "eslint": "^8.57.0",
+    "prettier": "^3.3.3",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5"
+  },
+  "keywords": [
+    "trello",
+    "cli",
+    "rest",
+    "api",
+    "sdk",
+    "client",
+    "atlassian"
+  ]
+}
